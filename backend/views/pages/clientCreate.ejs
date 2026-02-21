@@ -1,0 +1,45 @@
+<section class="mb-3 d-flex gap-2 align-items-center">
+  <a class="btn btn-outline-secondary btn-sm" href="/clients">← Back to Clients</a>
+  <h2 class="h5 mb-0">Add New Client</h2>
+</section>
+
+<% if (errors && errors.length > 0) { %>
+  <div class="alert alert-danger" role="alert">
+    <strong>Please fix the following errors:</strong>
+    <ul class="mb-0 mt-1">
+      <% errors.forEach(err => { %><li><%= err %></li><% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form action="/clients/create" method="POST" novalidate>
+      <div class="mb-3">
+        <label for="fullName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="fullName" name="fullName" value="<%= formData.fullName || '' %>" placeholder="e.g. Jane Smith" required />
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+        <input type="email" class="form-control" id="email" name="email" value="<%= formData.email || '' %>" placeholder="e.g. jane.smith@northstar.example" required />
+      </div>
+      <div class="mb-3">
+        <label for="riskCategory" class="form-label fw-semibold">Risk Category <span class="text-danger">*</span></label>
+        <select class="form-select" id="riskCategory" name="riskCategory" required>
+          <option value="" disabled <%= !formData.riskCategory ? 'selected' : '' %>>Select a category</option>
+          <option value="Low"    <%= formData.riskCategory === 'Low'    ? 'selected' : '' %>>Low</option>
+          <option value="Medium" <%= formData.riskCategory === 'Medium' ? 'selected' : '' %>>Medium</option>
+          <option value="High"   <%= formData.riskCategory === 'High'   ? 'selected' : '' %>>High</option>
+        </select>
+      </div>
+      <div class="mb-4">
+        <label for="createdDate" class="form-label fw-semibold">Created Date <span class="text-danger">*</span></label>
+        <input type="date" class="form-control" id="createdDate" name="createdDate" value="<%= formData.createdDate || '' %>" required />
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">Create Client</button>
+        <a href="/clients" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

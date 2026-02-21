@@ -1,0 +1,57 @@
+<section class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+  <div>
+    <h2 class="h5 mb-1">Client Records</h2>
+    <p class="text-muted mb-0">Total records: <strong><%= totalClients %></strong></p>
+  </div>
+  <a href="/clients/create" class="btn btn-success btn-sm">+ Add New Client</a>
+</section>
+
+<% if (!clients || clients.length === 0) { %>
+  <div class="alert alert-warning" role="alert">
+    No client records are currently available. <a href="/clients/create" class="alert-link">Add one now</a>.
+  </div>
+<% } else { %>
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <caption class="visually-hidden">List of NorthStar clients</caption>
+          <thead>
+            <tr>
+              <th scope="col">Client ID</th>
+              <th scope="col">Full Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Risk Category</th>
+              <th scope="col">Created Date</th>
+              <th scope="col" class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% clients.forEach(client => { %>
+              <tr>
+                <td><%= client.id %></td>
+                <td><%= client.fullName %></td>
+                <td><a href="mailto:<%= client.email %>"><%= client.email %></a></td>
+                <td>
+                  <% if (client.riskCategory === "High") { %>
+                    <span class="badge text-bg-danger">High</span>
+                  <% } else if (client.riskCategory === "Medium") { %>
+                    <span class="badge text-bg-warning">Medium</span>
+                  <% } else { %>
+                    <span class="badge text-bg-success">Low</span>
+                  <% } %>
+                </td>
+                <td><%= client.createdDate %></td>
+                <td class="text-end">
+                  <a class="btn btn-sm btn-primary me-1" href="/clients/<%= client.id %>">View</a>
+                  <a class="btn btn-sm btn-warning me-1" href="/clients/<%= client.id %>/edit">Edit</a>
+                  <a class="btn btn-sm btn-danger" href="/clients/<%= client.id %>/delete">Delete</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+<% } %>

@@ -1,0 +1,39 @@
+<section class="mb-3 d-flex gap-2 align-items-center">
+  <a class="btn btn-outline-secondary btn-sm" href="/clients/<%= clientt.id %>">← Back to Profile</a>
+  <a class="btn btn-outline-secondary btn-sm" href="/clients">All Clients</a>
+</section>
+
+<div class="card border-danger shadow-sm">
+  <div class="card-header bg-danger text-white">
+    <h2 class="h5 mb-0">⚠ Confirm Client Deletion</h2>
+  </div>
+  <div class="card-body">
+    <p class="mb-3">You are about to permanently delete the following client record. This action <strong>cannot be undone</strong>.</p>
+    <dl class="row mb-4">
+      <dt class="col-sm-3">Client ID</dt>
+      <dd class="col-sm-9"><%= clientt.id %></dd>
+      <dt class="col-sm-3">Full Name</dt>
+      <dd class="col-sm-9"><%= clientt.fullName %></dd>
+      <dt class="col-sm-3">Email</dt>
+      <dd class="col-sm-9"><%= clientt.email %></dd>
+      <dt class="col-sm-3">Risk Category</dt>
+      <dd class="col-sm-9">
+        <% if (clientt.riskCategory === "High") { %>
+          <span class="badge text-bg-danger">High</span>
+        <% } else if (clientt.riskCategory === "Medium") { %>
+          <span class="badge text-bg-warning">Medium</span>
+        <% } else { %>
+          <span class="badge text-bg-success">Low</span>
+        <% } %>
+      </dd>
+      <dt class="col-sm-3">Created Date</dt>
+      <dd class="col-sm-9"><%= clientt.createdDate %></dd>
+    </dl>
+    <form action="/clients/<%= clientt.id %>/delete" method="POST">
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Yes, Delete Client</button>
+        <a href="/clients/<%= clientt.id %>" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
